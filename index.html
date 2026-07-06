@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#b98f3e;--panel:#1b1813;--line:#3a3428;--txt:#efe9dd}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0c0a08;color:var(--txt);font-family:'Inter',system-ui,Arial,sans-serif;min-height:100vh}
+  header{padding:22px 24px 10px;text-align:center}
+  header h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:2px;margin:0;font-size:28px}
+  header p{margin:4px 0 0;color:#9a9282;font-size:13px}
+  .app{display:grid;grid-template-columns:300px 1fr;gap:20px;max-width:1440px;margin:12px auto 40px;padding:0 20px}
+  @media(max-width:860px){.app{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start}
+  .grp{margin-bottom:18px}.grp:last-child{margin-bottom:0}
+  .grp h3{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8c8574;margin:0 0 9px}
+  .btn{background:#242019;color:#f2ece0;border:1px solid var(--line);padding:9px 14px;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;width:100%}
+  .btn:hover{border-color:var(--gold);color:#fff}
+  .btn.primary{background:var(--gold);border-color:var(--gold);color:#1a140a;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:#242019;border:1px solid var(--line);color:#c3bba8;padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+  .chip.on{background:#33291b;border-color:var(--gold);color:#fff}
+  .sw{display:flex;flex-wrap:wrap;gap:8px}
+  .sw span{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+  .sw span.on{border-color:var(--gold)}
+  .row{display:flex;align-items:center;gap:8px;margin-top:8px}
+  input[type=text]{width:100%;background:#242019;border:1px solid var(--line);color:#f2ece0;padding:9px 11px;border-radius:8px;font-size:13px;font-family:inherit}
+  input[type=color]{width:38px;height:34px;border:1px solid var(--line);background:#242019;border-radius:8px;padding:2px;cursor:pointer}
+  label.mini{font-size:11px;color:#8c8574;display:block;margin:10px 0 4px}
+  select{width:100%;background:#242019;border:1px solid var(--line);color:#f2ece0;padding:9px;border-radius:8px;font-size:13px}
+  .stagewrap{display:flex;flex-direction:column;align-items:center}
+  .stage{width:100%;border-radius:16px;padding:56px 32px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:600px;transition:.25s}
+  .device{position:relative;filter:drop-shadow(0 28px 42px rgba(0,0,0,.5))}
+
+  /* screen + browser bars (shared) */
+  .screen{background:#d9d5cd;overflow:hidden;display:flex;flex-direction:column}
+  .view{flex:1;overflow:hidden;background:#d9d5cd;min-height:60px}
+  .shot{width:100%;height:100%;object-fit:cover;display:block}
+  .ph{width:100%;height:100%;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:#8b8578;font-size:13px;text-align:center;cursor:pointer;
+      background:repeating-linear-gradient(45deg,#e2ddd2,#e2ddd2 12px,#d8d3c7 12px,#d8d3c7 24px)}
+  .ph b{font-size:24px;font-weight:400}
+  .bar{flex:none;display:flex;align-items:center;font-size:11px;color:#57524b;font-family:Inter,Arial,sans-serif}
+  .bar .tl{width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .bar .pill{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;height:24px;padding:0 12px;white-space:nowrap;overflow:hidden}
+  .bar .barurl{overflow:hidden;text-overflow:ellipsis}
+  .safari-d{height:44px;background:#edeae5;border-bottom:1px solid #d8d4cd;padding:0 14px}
+  .safari-d .pill{background:#fff;border:1px solid #dcd8d0;margin:0 auto;max-width:56%}
+  .safari-m{height:40px;background:#f6f3ef;padding:0 12px;justify-content:center;gap:8px}
+  .safari-m .side{color:#9a948b;font-size:15px}
+  .safari-m .pill{background:#e9e5df;max-width:70%}
+  .chrome-m{height:42px;background:#fff;border-bottom:1px solid #e6e4e0;padding:0 12px;gap:8px}
+  .chrome-m .pill{background:#f1f0ee;border:1px solid #e2e0dc;flex:1;justify-content:flex-start}
+  .chrome-m .dots{color:#5f6368;font-size:16px;font-weight:700}
+  /* android status / notification bar */
+  .statusbar{flex:none;height:30px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#1c1c1e;font-size:12px;font-weight:600}
+  .statusbar .r{display:flex;align-items:center;gap:6px}
+  .statusbar .a5g{font-size:10px}
+  .sig{display:inline-flex;align-items:flex-end;gap:1.5px;height:11px}
+  .sig i{width:2.5px;background:#1c1c1e;border-radius:1px}
+  .sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+  .batt{width:20px;height:11px;border:1.5px solid #1c1c1e;border-radius:2px;position:relative;display:inline-block}
+  .batt:before{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:64%;background:#1c1c1e;border-radius:1px}
+  .batt:after{content:"";position:absolute;right:-3px;top:3px;height:5px;width:2px;background:#1c1c1e;border-radius:0 1px 1px 0}
+  .homeind{flex:none;height:16px;background:#f6f3ef;display:flex;align-items:center;justify-content:center}
+  .homeind:after{content:"";width:110px;height:5px;border-radius:3px;background:#1c1c1e}
+
+  /* browser (floating macOS window) */
+  .browser{width:100%;max-width:820px;background:#fff;border-radius:14px;overflow:hidden}
+  .browser .chrome{height:40px;background:#ece8e1;display:flex;align-items:center;padding:0 14px;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .browser .chrome .url{flex:1;margin:0 12px;background:#f7f5f0;border:1px solid #dcd8cf;border-radius:11px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#6f6a60}
+  .browser .screen{aspect-ratio:16/9}
+  /* macbook */
+  .macbook{width:100%;max-width:760px}
+  .macbook .lid{background:#1a1a1d;border-radius:20px;padding:12px 12px 0}
+  .macbook .bezel{background:#000;border-radius:12px 12px 0 0;padding:12px 12px 0;position:relative}
+  .macbook .island{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:110px;height:9px;background:#000;border-radius:0 0 8px 8px}
+  .macbook .screen{aspect-ratio:16/10;border-radius:2px}
+  .macbook .base{height:15px;background:linear-gradient(#dfdfe4,#adadb4);border-radius:0 0 14px 14px;margin:0 -18px;position:relative}
+  .macbook .base:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:9px;background:#9a9aa2;border-radius:0 0 9px 9px}
+  /* imac */
+  .imac{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center}
+  .imac .display{width:100%;background:#0e0e11;border-radius:16px 16px 0 0;padding:14px 14px 0}
+  .imac .screen{aspect-ratio:16/9;border-radius:3px}
+  .imac .chin{width:100%;height:52px;background:linear-gradient(#ededf0,#d5d5da);border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center}
+  .imac .chin:after{content:"";width:18px;height:18px;border-radius:50%;background:#c2c2c8}
+  .imac .neck{width:150px;height:78px;background:linear-gradient(#d6d6db,#b4b4bb);clip-path:polygon(34% 0,66% 0,82% 100%,18% 100%)}
+  .imac .foot{width:260px;height:15px;background:linear-gradient(#cdcdd3,#a9a9b0);border-radius:0 0 10px 10px}
+  /* ipad */
+  .ipad{width:100%;max-width:600px;background:#0f0f11;border-radius:26px;padding:16px;position:relative}
+  .ipad .cam{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:7px;height:7px;background:#2a2a2e;border-radius:50%}
+  .ipad .screen{aspect-ratio:4/3;border-radius:8px}
+  /* iphone */
+  .iphone{width:290px;background:#0c0c0e;border-radius:46px;padding:13px;position:relative}
+  .iphone .island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:92px;height:25px;background:#000;border-radius:16px;z-index:2}
+  .iphone .screen{aspect-ratio:9/19.5;border-radius:34px}
+  /* samsung */
+  .samsung{width:288px;background:#111;border-radius:30px;padding:7px;position:relative}
+  .samsung .punch{position:absolute;top:17px;left:50%;transform:translateX(-50%);width:11px;height:11px;background:#000;border-radius:50%;z-index:2;box-shadow:0 0 0 2px #1c1c1c}
+  .samsung .screen{aspect-ratio:9/20;border-radius:26px}
+
+  .cap{text-align:center;margin-top:30px;padding:0 12px}
+  .cap .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;letter-spacing:5px}
+  .cap .s{font-size:14px;letter-spacing:2px;margin-top:8px;opacity:.85}
+  .dragover{outline:2px dashed var(--gold);outline-offset:-10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mockup Studio</h1>
+  <p>Drop a screenshot into an elegant device frame — with native browser bars — and export a PNG.</p>
+</header>
+
+<div class="app">
+  <div class="panel">
+    <div class="grp">
+      <h3>Screenshot</h3>
+      <button class="btn primary" id="up">＋ Upload image</button>
+      <p style="font-size:11px;color:#8c8574;margin:8px 0 0">…or drag &amp; drop onto the preview.</p>
+    </div>
+    <div class="grp">
+      <h3>Device</h3>
+      <div class="chips" id="devices">
+        <span class="chip on" data-d="browser">Browser</span>
+        <span class="chip" data-d="macbook">MacBook</span>
+        <span class="chip" data-d="imac">iMac</span>
+        <span class="chip" data-d="ipad">iPad</span>
+        <span class="chip" data-d="iphone">iPhone</span>
+        <span class="chip" data-d="samsung">Samsung</span>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>Background</h3>
+      <div class="sw" id="bgs"></div>
+      <label class="mini">Custom colour</label>
+      <div class="row"><input type="color" id="bgcolor" value="#1d2733"><input type="text" id="bghex" value="#1d2733" spellcheck="false"></div>
+      <label class="mini">Style</label>
+      <select id="bgstyle"><option value="radial">Radial glow</option><option value="solid">Solid</option></select>
+    </div>
+    <div class="grp">
+      <h3>Text</h3>
+      <label class="mini">Title</label>
+      <input type="text" id="title" value="THE VIRTUAL GALLERY">
+      <label class="mini">Subtitle</label>
+      <input type="text" id="subtitle" value="A 3D WALKABLE ART GALLERY · REACT THREE FIBER">
+      <label class="mini">Address-bar URL <span style="opacity:.6">(shown on every device)</span></label>
+      <input type="text" id="url" value="art-gallery-ta.vercel.app">
+      <label class="mini">Caption colour</label>
+      <select id="capcolor"><option value="auto">Auto (contrast)</option><option value="light">Light</option><option value="dark">Dark</option><option value="gold">Gold</option></select>
+    </div>
+    <div class="grp">
+      <h3>Export</h3>
+      <button class="btn" id="dl">⤓ Download PNG (2×)</button>
+    </div>
+  </div>
+
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <!-- Browser -->
+      <div class="device browser" data-dev="browser">
+        <div class="chrome"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><div class="url"><span class="barurl">art-gallery-ta.vercel.app</span></div></div>
+        <div class="screen"><div class="view"></div></div>
+      </div>
+      <!-- MacBook -->
+      <div class="device macbook" data-dev="macbook" style="display:none">
+        <div class="lid"><div class="bezel"><div class="island"></div>
+          <div class="screen">
+            <div class="bar safari-d"><span class="tl" style="background:#ff5f57"></span><span class="tl" style="background:#febc2e"></span><span class="tl" style="background:#28c840"></span><div class="pill">🔒 <span class="barurl"></span></div></div>
+            <div class="view"></div>
+          </div></div></div>
+        <div class="base"></div>
+      </div>
+      <!-- iMac -->
+      <div class="device imac" data-dev="imac" style="display:none">
+        <div class="display"><div class="screen">
+          <div class="bar safari-d"><span class="tl" style="background:#ff5f57"></span><span class="tl" style="background:#febc2e"></span><span class="tl" style="background:#28c840"></span><div class="pill">🔒 <span class="barurl"></span></div></div>
+          <div class="view"></div>
+        </div></div>
+        <div class="chin"></div><div class="neck"></div><div class="foot"></div>
+      </div>
+      <!-- iPad -->
+      <div class="device ipad" data-dev="ipad" style="display:none"><div class="cam"></div>
+        <div class="screen">
+          <div class="bar safari-m"><span class="side">‹</span><div class="pill">🔒 <span class="barurl"></span></div><span class="side">⤴</span></div>
+          <div class="view"></div>
+        </div></div>
+      <!-- iPhone -->
+      <div class="device iphone" data-dev="iphone" style="display:none"><div class="island"></div>
+        <div class="screen">
+          <div class="view"></div>
+          <div class="bar safari-m"><span class="side">‹</span><div class="pill">🔒 <span class="barurl"></span></div><span class="side">aA</span></div>
+          <div class="homeind"></div>
+        </div></div>
+      <!-- Samsung -->
+      <div class="device samsung" data-dev="samsung" style="display:none"><div class="punch"></div>
+        <div class="screen">
+          <div class="statusbar"><span class="atime">9:41</span><span class="r"><span class="a5g">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+          <div class="bar chrome-m"><div class="pill">🔒 <span class="barurl"></span></div><span class="dots">⋮</span></div>
+          <div class="view"></div>
+        </div></div>
+
+      <div class="cap" id="cap"><div class="t" id="capT">THE VIRTUAL GALLERY</div><div class="s" id="capS">A 3D WALKABLE ART GALLERY · REACT THREE FIBER</div></div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+<canvas id="canvas" hidden></canvas>
+
+<script>
+(function(){
+  var PRESETS=[
+    {k:'charcoal',c:['#28221a','#0e0b08'],tone:'dark'},{k:'ink',c:['#2c313a','#111419'],tone:'dark'},
+    {k:'slate',c:['#38424f','#161b21'],tone:'dark'},{k:'forest',c:['#2f4636','#111a13'],tone:'dark'},
+    {k:'plum',c:['#3a2836','#160f15'],tone:'dark'},{k:'warm',c:['#efe7d8','#c7b99e'],tone:'light'},
+    {k:'ivory',c:['#ffffff','#e6e1d6'],tone:'light'},{k:'blush',c:['#f4e3df','#d9b7b0'],tone:'light'}
+  ];
+  var state={device:'browser',imgSrc:null,imgEl:null,bg:{type:'preset',preset:PRESETS[0]},bgStyle:'radial'};
+  var bgs=document.getElementById('bgs');
+  PRESETS.forEach(function(p,i){var s=document.createElement('span');s.style.background='radial-gradient(circle,'+p.c[0]+','+p.c[1]+')';if(i===0)s.className='on';s.onclick=function(){[].forEach.call(bgs.children,function(c){c.classList.remove('on');});s.classList.add('on');state.bg={type:'preset',preset:p};applyBg();};bgs.appendChild(s);});
+
+  function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');var n=parseInt(h,16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};}
+  function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+  function shade(hex,amt){var c=hexToRgb(hex);return'rgb('+clamp(c.r+255*amt)+','+clamp(c.g+255*amt)+','+clamp(c.b+255*amt)+')';}
+  function lum(hex){var c=hexToRgb(hex);return(0.299*c.r+0.587*c.g+0.114*c.b)/255;}
+  function bgColors(){if(state.bg.type==='preset')return{c0:state.bg.preset.c[0],c1:state.bg.preset.c[1],tone:state.bg.preset.tone};var hex=state.bg.hex;return{c0:shade(hex,0.12),c1:shade(hex,-0.16),tone:lum(hex)>0.55?'light':'dark'};}
+  function capTone(){var s=document.getElementById('capcolor').value;if(s==='light')return'#f3ede1';if(s==='dark')return'#2c261c';if(s==='gold')return'#c9a24a';return bgColors().tone==='dark'?'#f3ede1':'#2c261c';}
+  function capSubTone(){var s=document.getElementById('capcolor').value;if(s==='light')return'#b3ac9e';if(s==='dark')return'#6a6152';if(s==='gold')return'#b98f3e';return bgColors().tone==='dark'?'#b3ac9e':'#6a6152';}
+  function applyBg(){var b=bgColors();document.getElementById('stage').style.background=state.bgStyle==='solid'?b.c1:('radial-gradient(circle at 50% 34%,'+b.c0+','+b.c1+')');document.getElementById('capT').style.color=capTone();document.getElementById('capS').style.color=capSubTone();}
+
+  function showDevice(d){state.device=d;document.querySelectorAll('.device').forEach(function(el){el.style.display=el.dataset.dev===d?'':'none';});renderShot();}
+  function renderShot(){document.querySelectorAll('.view').forEach(function(v){v.innerHTML=state.imgSrc?'<img class="shot" src="'+state.imgSrc+'">':'<div class="ph"><b>＋</b><span>Click or drop a screenshot</span></div>';});document.querySelectorAll('.ph').forEach(function(p){p.onclick=function(){file.click();};});}
+
+  var file=document.getElementById('file');
+  document.getElementById('up').onclick=function(){file.click();};
+  file.onchange=function(){var f=file.files[0];if(f)loadFile(f);};
+  function loadFile(f){var r=new FileReader();r.onload=function(){state.imgSrc=r.result;var im=new Image();im.onload=function(){state.imgEl=im;};im.src=r.result;renderShot();};r.readAsDataURL(f);}
+  var stage=document.getElementById('stage');
+  ['dragenter','dragover'].forEach(function(e){stage.addEventListener(e,function(ev){ev.preventDefault();stage.classList.add('dragover');});});
+  ['dragleave','drop'].forEach(function(e){stage.addEventListener(e,function(ev){ev.preventDefault();stage.classList.remove('dragover');});});
+  stage.addEventListener('drop',function(ev){var f=ev.dataTransfer.files[0];if(f&&f.type.indexOf('image')===0)loadFile(f);});
+  document.getElementById('devices').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;[].forEach.call(this.children,function(x){x.classList.remove('on');});c.classList.add('on');showDevice(c.dataset.d);};
+
+  var bgcolor=document.getElementById('bgcolor'),bghex=document.getElementById('bghex');
+  function setCustom(hex){if(!/^#?[0-9a-fA-F]{6}$/.test(hex))return;if(hex[0]!=='#')hex='#'+hex;bgcolor.value=hex;bghex.value=hex;state.bg={type:'custom',hex:hex};[].forEach.call(bgs.children,function(c){c.classList.remove('on');});applyBg();}
+  bgcolor.oninput=function(){setCustom(bgcolor.value);};bghex.onchange=function(){setCustom(bghex.value.trim());};
+  document.getElementById('bgstyle').onchange=function(){state.bgStyle=this.value;applyBg();};
+  document.getElementById('capcolor').onchange=applyBg;
+  document.getElementById('title').oninput=function(){document.getElementById('capT').textContent=this.value;};
+  document.getElementById('subtitle').oninput=function(){document.getElementById('capS').textContent=this.value;};
+  function setUrl(v){document.querySelectorAll('.barurl').forEach(function(el){el.textContent=v;});}
+  document.getElementById('url').oninput=function(){setUrl(this.value);};
+
+  // ---------- PNG EXPORT ----------
+  function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function cover(ctx,img,x,y,w,h){var ir=img.width/img.height,tr=w/h,sw,sh,sx,sy;if(ir>tr){sh=img.height;sw=sh*tr;sx=(img.width-sw)/2;sy=0;}else{sw=img.width;sh=sw/tr;sx=0;sy=(img.height-sh)/2;}ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);}
+  function spaced(ctx,t,cx,y,ls){var tot=0,w=[];for(var i=0;i<t.length;i++){var cw=ctx.measureText(t[i]).width;w.push(cw);tot+=cw+ls;}tot-=ls;var x=cx-tot/2;ctx.textAlign='left';for(var j=0;j<t.length;j++){ctx.fillText(t[j],x,y);x+=w[j]+ls;}ctx.textAlign='center';}
+  function tl(ctx,x,y){['#ff5f57','#febc2e','#28c840'].forEach(function(c,i){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x+i*18,y,6,0,7);ctx.fill();});}
+  function url(){return document.getElementById('url').value;}
+  function drawBar(ctx,x,y,w,h,type){
+    if(type==='safari-d'){
+      ctx.fillStyle='#edeae5';ctx.fillRect(x,y,w,h);ctx.fillStyle='#d8d4cd';ctx.fillRect(x,y+h-1,w,1);
+      tl(ctx,x+22,y+h/2);
+      var pw=Math.min(w*0.5,520),ph=30,px=x+(w-pw)/2,py=y+(h-ph)/2;ctx.fillStyle='#fff';ctx.strokeStyle='#dcd8d0';rr(ctx,px,py,pw,ph,15);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#55504a';ctx.font='16px Inter,Arial';ctx.textAlign='center';ctx.fillText('🔒 '+url(),x+w/2,y+h/2+1);
+    } else if(type==='safari-m'){
+      ctx.fillStyle='#f6f3ef';ctx.fillRect(x,y,w,h);
+      var pw2=w*0.66,ph2=30,px2=x+(w-pw2)/2,py2=y+(h-ph2)/2;ctx.fillStyle='#e9e5df';rr(ctx,px2,py2,pw2,ph2,15);ctx.fill();
+      ctx.fillStyle='#55504a';ctx.font='16px Inter,Arial';ctx.textAlign='center';ctx.fillText('🔒 '+url(),x+w/2,y+h/2+1);
+      ctx.fillStyle='#9a948b';ctx.font='18px Inter,Arial';ctx.textAlign='center';ctx.fillText('‹',px2-22,y+h/2+2);ctx.fillText('aA',x+w-28,y+h/2+2);
+    } else { // chrome-m
+      ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.fillStyle='#e6e4e0';ctx.fillRect(x,y+h-1,w,1);
+      var pw3=w-90,ph3=32,px3=x+16,py3=y+(h-ph3)/2;ctx.fillStyle='#f1f0ee';ctx.strokeStyle='#e2e0dc';rr(ctx,px3,py3,pw3,ph3,16);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#4a4a4a';ctx.font='16px Inter,Arial';ctx.textAlign='left';ctx.fillText('🔒 '+url(),px3+14,y+h/2+1);
+      ctx.fillStyle='#5f6368';ctx.font='700 20px Inter,Arial';ctx.textAlign='center';ctx.fillText('⋮',x+w-26,y+h/2+2);
+    }
+  }
+  function fillView(ctx,img,x,y,w,h){if(img)cover(ctx,img,x,y,w,h);else{ctx.fillStyle='#d9d5cd';ctx.fillRect(x,y,w,h);ctx.fillStyle='#8b8578';ctx.font='22px Inter,Arial';ctx.textAlign='center';ctx.fillText('Upload a screenshot',x+w/2,y+h/2);}}
+  function drawStatusAndroid(ctx,x,y,w,h){
+    ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
+    var cy=y+h/2;
+    ctx.fillStyle='#1c1c1e';ctx.textAlign='left';ctx.font='600 16px Inter,Arial';ctx.fillText('9:41',x+22,cy+1);
+    // battery (rightmost)
+    var bw=22,bhh=12,bx=x+w-24-bw,by=cy-bhh/2;
+    ctx.strokeStyle='#1c1c1e';ctx.lineWidth=1.6;ctx.strokeRect(bx,by,bw,bhh);
+    ctx.fillStyle='#1c1c1e';ctx.fillRect(bx+2,by+2,(bw-4)*0.64,bhh-4);ctx.fillRect(bx+bw+1,by+3,2,bhh-6);
+    // signal bars
+    var sgx=bx-24;for(var i=0;i<4;i++){var sh=4+i*2.4;ctx.fillRect(sgx+i*4,cy+5-sh,2.6,sh);}
+    // 5G
+    ctx.font='600 12px Inter,Arial';ctx.textAlign='right';ctx.fillText('5G',sgx-8,cy+1);
+  }
+
+  var LAYOUT={browser:[1600,1080],macbook:[1600,1180],imac:[1600,1360],ipad:[1400,1200],iphone:[1120,1480],samsung:[1120,1480]};
+  function exportCanvas(cb){
+    var d=state.device,L=LAYOUT[d],W=L[0],H=L[1],cv=document.getElementById('canvas');cv.width=W;cv.height=H;var ctx=cv.getContext('2d');
+    var b=bgColors();
+    if(state.bgStyle==='solid'){ctx.fillStyle=b.c1;ctx.fillRect(0,0,W,H);}else{var g=ctx.createRadialGradient(W/2,H*0.32,80,W/2,H*0.32,Math.max(W,H)*0.72);g.addColorStop(0,b.c0);g.addColorStop(1,b.c1);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+    var img=state.imgEl;
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=70;ctx.shadowOffsetY=40;
+    if(d==='browser'){
+      var w=1220,h=770,x=(W-w)/2,y=130;ctx.fillStyle='#fff';rr(ctx,x,y,w,h,16);ctx.fill();ctx.restore();
+      ctx.fillStyle='#ece8e1';rr(ctx,x,y,w,54,16);ctx.fill();ctx.fillRect(x,y+27,w,27);tl(ctx,x+30,y+27);
+      ctx.fillStyle='#f7f5f0';rr(ctx,x+w/2-210,y+15,420,26,13);ctx.fill();ctx.fillStyle='#6f6a60';ctx.font='15px Inter,Arial';ctx.textAlign='center';ctx.fillText(url(),x+w/2,y+30);
+      ctx.save();rr(ctx,x,y+54,w,h-54,0);ctx.clip();fillView(ctx,img,x,y+54,w,h-54);ctx.restore();
+    } else if(d==='macbook'){
+      var mw=1240,mh=780,mx=(W-mw)/2,my=110;ctx.fillStyle='#1a1a1d';rr(ctx,mx,my,mw,mh,20);ctx.fill();ctx.restore();
+      ctx.fillStyle='#000';rr(ctx,mx+12,my+12,mw-24,mh-24,10);ctx.fill();
+      var sx=mx+22,sy=my+22,sw=mw-44,sh=mh-44,bh=48;
+      ctx.save();rr(ctx,sx,sy,sw,sh,4);ctx.clip();drawBar(ctx,sx,sy,sw,bh,'safari-d');fillView(ctx,img,sx,sy+bh,sw,sh-bh);ctx.restore();
+      ctx.fillStyle='#000';rr(ctx,W/2-58,my+12,116,10,4);ctx.fill();
+      ctx.fillStyle='#c7c7cd';rr(ctx,mx-46,my+mh,mw+92,26,10);ctx.fill();ctx.fillStyle='#9a9aa2';rr(ctx,W/2-56,my+mh,112,11,6);ctx.fill();
+    } else if(d==='imac'){
+      var iw=1340,ihs=iw*9/16,pad=22,chin=88,dh=ihs+pad*2+chin,dx=(W-iw)/2,dy=90;
+      ctx.fillStyle='#0e0e11';rr(ctx,dx,dy,iw,dh,18);ctx.fill();ctx.restore();
+      var sx2=dx+pad,sy2=dy+pad,sw2=iw-pad*2,sh2=ihs,bh2=48;
+      ctx.save();rr(ctx,sx2,sy2,sw2,sh2,4);ctx.clip();drawBar(ctx,sx2,sy2,sw2,bh2,'safari-d');fillView(ctx,img,sx2,sy2+bh2,sw2,sh2-bh2);ctx.restore();
+      // chin
+      var cg=ctx.createLinearGradient(0,dy+dh-chin,0,dy+dh);cg.addColorStop(0,'#ededf0');cg.addColorStop(1,'#d3d3d8');ctx.fillStyle=cg;
+      rr(ctx,dx,dy+dh-chin,iw,chin,18);ctx.fill();ctx.fillRect(dx,dy+dh-chin,iw,chin-18);
+      // neck + foot
+      ctx.fillStyle='#c4c4ca';ctx.beginPath();ctx.moveTo(W/2-52,dy+dh);ctx.lineTo(W/2+52,dy+dh);ctx.lineTo(W/2+82,dy+dh+150);ctx.lineTo(W/2-82,dy+dh+150);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#b6b6bc';rr(ctx,W/2-170,dy+dh+150,340,20,10);ctx.fill();
+    } else if(d==='ipad'){
+      var pw=1040,ph=pw*3/4,px=(W-pw)/2,py=140;ctx.fillStyle='#0f0f11';rr(ctx,px,py,pw,ph,26);ctx.fill();ctx.restore();
+      var sx3=px+22,sy3=py+22,sw3=pw-44,sh3=ph-44,bh3=44;
+      ctx.save();rr(ctx,sx3,sy3,sw3,sh3,8);ctx.clip();drawBar(ctx,sx3,sy3,sw3,bh3,'safari-m');fillView(ctx,img,sx3,sy3+bh3,sw3,sh3-bh3);ctx.restore();
+      ctx.fillStyle='#2a2a2e';ctx.beginPath();ctx.arc(W/2,py+12,5,0,7);ctx.fill();
+    } else if(d==='iphone'){
+      var qw=460,qh=940,qx=(W-qw)/2,qy=120;ctx.fillStyle='#0c0c0e';rr(ctx,qx,qy,qw,qh,60);ctx.fill();ctx.restore();
+      var sx4=qx+16,sy4=qy+16,sw4=qw-32,sh4=qh-32,bar=46,home=20;
+      ctx.save();rr(ctx,sx4,sy4,sw4,sh4,46);ctx.clip();
+      fillView(ctx,img,sx4,sy4,sw4,sh4-bar-home);
+      drawBar(ctx,sx4,sy4+sh4-bar-home,sw4,bar,'safari-m');
+      ctx.fillStyle='#f6f3ef';ctx.fillRect(sx4,sy4+sh4-home,sw4,home);ctx.fillStyle='#1c1c1e';rr(ctx,W/2-60,sy4+sh4-home+7,120,5,3);ctx.fill();
+      ctx.restore();
+      ctx.fillStyle='#000';rr(ctx,W/2-64,qy+34,128,32,16);ctx.fill();
+    } else { // samsung
+      var rw=450,rh=950,rx=(W-rw)/2,ry=120;ctx.fillStyle='#111';rr(ctx,rx,ry,rw,rh,40);ctx.fill();ctx.restore();
+      var sx5=rx+10,sy5=ry+10,sw5=rw-20,sh5=rh-20,st=36,bh5=46;
+      ctx.save();rr(ctx,sx5,sy5,sw5,sh5,32);ctx.clip();
+      drawStatusAndroid(ctx,sx5,sy5,sw5,st);
+      drawBar(ctx,sx5,sy5+st,sw5,bh5,'chrome-m');
+      fillView(ctx,img,sx5,sy5+st+bh5,sw5,sh5-st-bh5);
+      ctx.restore();
+      ctx.fillStyle='#000';ctx.beginPath();ctx.arc(W/2,sy5+st/2,9,0,7);ctx.fill();
+    }
+    ctx.textAlign='center';ctx.fillStyle=capTone();ctx.font='600 40px "Cormorant Garamond",Georgia,serif';spaced(ctx,document.getElementById('title').value,W/2,H-104,6);
+    ctx.fillStyle=capSubTone();ctx.font='500 17px Inter,Arial,sans-serif';spaced(ctx,document.getElementById('subtitle').value,W/2,H-70,2);
+    cb(cv);
+  }
+  document.getElementById('dl').onclick=function(){if(!state.imgEl){alert('Upload a screenshot first.');return;}var go=function(){exportCanvas(function(cv){var a=document.createElement('a');a.download='mockup-'+state.device+'.png';a.href=cv.toDataURL('image/png');a.click();});};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}else{go();}};
+
+  setUrl(document.getElementById('url').value);showDevice('browser');applyBg();
+})();
+</script>
+</body>
+</html>
